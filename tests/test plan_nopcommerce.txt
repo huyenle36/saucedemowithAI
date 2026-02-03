@@ -1,0 +1,94 @@
+Below is a concise but complete manual test plan for https://demo.nopcommerce.com/.
+
+Scope & Assumptions
+
+Scope: public demo site – no payments actually processed.
+Browsers: Chromium-based (Chrome/Edge) on desktop; optionally 1 mobile viewport.
+Users: guest and registered customer.
+1. Smoke / Homepage
+
+Verify homepage loads successfully (status 200, no obvious console errors).
+Check main sections visible: header (logo, search, cart, wishlist, login/register), top menu, featured products, footer.
+Verify logo click navigates to homepage.
+Verify main banners/sliders rotate and links open correct promo/category pages.
+2. Navigation & Categories
+
+Verify top menu links (Computers, Electronics, Apparel, Digital downloads, Books, Jewelry, Gift Cards) go to correct category.
+From a category, open subcategories and breadcrumb navigation works.
+Pagination works (Next/Previous, specific page numbers) on long product lists.
+Sort and Page size dropdowns update product listing accordingly.
+3. Search
+
+Search with full product name (e.g., “Apple MacBook Pro 13-inch”) – product appears in results.
+Search with partial keyword (e.g., “MacBook”) – relevant products listed.
+Search with invalid keyword – show “No products were found” message.
+Advanced search: by category, subcategories, manufacturer, price range, “Search in product descriptions” on/off.
+4. Product Details
+
+Open product details from listing and from homepage blocks.
+Verify product info: name, price, description, images (gallery/zoom), availability, SKU.
+For products with attributes (size, color), verify selections affect price/availability as expected.
+Verify “Email a friend” opens form and validates required fields.
+5. Cart (Add, Update, Remove)
+
+Add a simple product to cart from listing and from product page.
+Add product with required attributes; verify validation if attributes not selected.
+Verify mini-cart updates quantity and subtotal.
+Open full shopping cart:
+Update quantity and click “Update shopping cart” – totals recalc correctly.
+Remove item – cart becomes empty and UI reflects that.
+Apply valid/invalid discount coupon and gift card codes (if provided by demo).
+Estimate shipping (if available) – shipping options and totals recalc.
+6. Checkout – Guest
+
+From cart, proceed to checkout as guest.
+Fill in billing address with valid data; verify required field validations.
+Verify shipping method selection and cost.
+Verify payment method options visible (e.g., Check / Money Order, Credit Card placeholder).
+Place order; verify order confirmation page and order number displayed.
+Confirm order appears in “Order details” page if link provided.
+7. Checkout – Registered User
+
+Register a new user (see section 8) and login.
+Add items to cart and proceed to checkout.
+Verify saved address is selectable; add new address flow works.
+Complete order and verify it appears under My account → Orders.
+8. Registration, Login, Account
+
+Registration:
+Register with valid data; verify success message and automatic login (if enabled).
+Validate required fields and email format.
+Attempt registration with existing email – appropriate error.
+Login / Logout:
+Login with valid credentials.
+Login with invalid credentials – error message.
+Logout returns to anonymous state; restricted pages require login.
+My account:
+Update account info (name, gender).
+Manage addresses: add, edit, delete.
+Change password (if enabled) and verify old password no longer works.
+9. Wishlist & Compare
+
+Add product to wishlist; verify wishlist counter and list page.
+Move item from wishlist to cart.
+Remove item from wishlist.
+Add two or more products to comparison list; open Compare products page.
+Verify comparison table displays key attributes and supports clearing list.
+10. Newsletter, Currency, Language
+
+Subscribe to newsletter with valid/invalid email; verify confirmation/error message.
+Change currency (e.g., US Dollar → Euro); verify prices update.
+Change language (if multiple installed on demo); verify texts update where expected.
+11. Validation & Error Handling
+
+Form validations: blank required fields, invalid email, invalid phone, zip code where applicable.
+Try adding more quantity than allowed (if stock limits shown) – proper message.
+Access non-existing product URL – 404 / error page behavior.
+12. Basic Non-Functional Checks
+
+Basic layout responsiveness on at least one mobile viewport (e.g., 375x812): menu, cart, checkout.
+Critical flows performance: homepage, search, open product page, add to cart, checkout complete (no extreme delays).
+If you’d like, next I can:
+
+Turn this into a structured Playwright-Agents test plan (planner format), or
+Generate concrete Playwright test cases (code) for one or more of these flows (e.g., guest checkout, login, or wishlist).
